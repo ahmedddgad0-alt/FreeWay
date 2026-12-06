@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07152c">
+<title>إدارة الرسائل | FREEWAY</title><link rel="icon" type="image/webp" href="assets/freeway-logo.webp"><link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/freeway-logo.webp" alt="شعار FREEWAY"><span>FREEWAY<small>ADMIN CONSOLE</small></span></a><a href="index.html">العودة للموقع</a></header>
+<main class="section admin-page">
+  <div class="section-heading"><span class="kicker">FREEWAY • ADMIN CONSOLE</span><h2>مركز إدارة الرسائل</h2><p>مساحة خاصة لمراجعة رسائل العملاء ومتابعة التواصل مع فريق FREEWAY.</p></div>
+  <section id="login-panel" class="message-form admin-login">
+    <label>البريد الإلكتروني<input id="admin-email" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+    <label>كلمة المرور<input id="admin-password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" minlength="6" required></label>
+    <button id="login-button" class="btn primary" type="button">تسجيل الدخول</button>
+    <p id="admin-status" class="form-status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="messages-panel" hidden>
+    <div class="admin-toolbar"><p id="signed-in-as"></p><button id="logout-button" class="btn ghost" type="button">تسجيل الخروج</button></div>
+    <div id="messages-list" class="messages-list"><p>جارٍ تحميل الرسائل...</p></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-links"><h3>روابط</h3><a href="assets/FREEWAY.apk" download>تحميل Android</a><a href="privacy.html">الخصوصية والأمان</a><a href="contact.html">تواصل معنا</a></div>
+    <div class="footer-explore"><h3>استكشف</h3><a href="about.html">عن الشركة</a><a href="features.html">المنتجات والمميزات</a><a href="how-it-works.html">كيف يعمل</a><a href="index.html#features">المكتبات</a><a href="index.html#features">الألعاب</a><a href="index.html#download">كيفية التحميل</a><a href="faq.html">الأسئلة الشائعة</a><a href="download.html">مركز التحميل</a><a href="support.html">مركز المساعدة</a><a href="experience.html">تجربة FREEWAY</a><a href="news.html">الأخبار والتحديثات</a><a href="roadmap.html">خارطة الطريق</a><a href="partners.html">الشراكات</a><a href="privacy.html">الخصوصية والأمان</a></div>
+    <div class="footer-company"><a class="brand footer-brand" href="index.html"><img src="assets/freeway-logo.webp" alt=""><span>FREEWAY<small>CONNECT • PLAY • TOGETHER</small></span></a><p>شركة FREEWAY التقنية: نبني تجارب رقمية تجمع التواصل والترفيه، ونطوّر منتجاتنا برؤية تركز على سهولة الاستخدام والابتكار.</p></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> FREEWAY. جميع الحقوق محفوظة.</span><a href="privacy.html">الخصوصية والأمان</a><a href="partners.html">الشراكات</a><a href="#top">العودة للأعلى ↑</a></div>
+</footer>
+<script src="script.js"></script><script type="module" src="admin.js"></script>
+</body></html>
