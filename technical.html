@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07152c">
+<meta name="description" content="التوثيق التقني لاتصال FREEWAY عبر Bluetooth وWi-Fi Direct وحدود العمل دون إنترنت.">
+<title>كيف يعمل FREEWAY تقنيًا | FREEWAY</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/freeway-logo.webp" alt="شعار FREEWAY"><span>FREEWAY<small>CONNECT • PLAY • TOGETHER</small></span></a>
+<button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+<nav id="nav"><a href="index.html">الرئيسية</a><a href="features.html">المميزات</a><a href="how-it-works.html">كيف يعمل</a><a href="download.html">التحميل</a><a href="privacy.html">الخصوصية</a><a href="contact.html">تواصل</a></nav></header>
+<main>
+<section class="portal-hero"><span class="kicker">FREEWAY • TECHNICAL OVERVIEW</span><h1>كيف يعمل FREEWAY تقنيًا؟</h1>
+<p>شرح مبني على مراجعة ملفات مشروع Android المرفق. يوضح التصميم البرمجي المقصود، ولا يُعد تقرير اختبار ميداني أو ضمانًا بأن الاتصال سينجح على كل هاتف.</p>
+<div class="portal-hero-actions"><a class="btn primary" href="download.html">مركز التحميل</a><a class="btn ghost" href="privacy.html">سياسة الخصوصية</a></div></section>
+
+<section class="portal-grid-section"><div class="section-heading"><span class="kicker">CONNECTION FLOW</span><h2>مسار الاتصال بين هاتفين</h2></div>
+<div class="portal-grid">
+<article class="portal-card"><span class="portal-index">01</span><h3>التعارف وإضافة الصديق</h3><p>يحتوي المشروع على مسار Bluetooth Classic (RFCOMM) لتبادل بيانات الصداقة أوليًا. توثيق المشروع يذكر الانتقال إلى Wi-Fi Direct كمسار بديل إذا لم ينجح Bluetooth.</p></article>
+<article class="portal-card"><span class="portal-index">02</span><h3>إنشاء الاتصال المباشر</h3><p>يستخدم التطبيق Wi-Fi Direct لاكتشاف جهاز الصديق وطلب تكوين مجموعة اتصال مباشرة بين الهاتفين، دون الحاجة إلى راوتر منزلي أو نقطة وصول خارجية عند نجاح الاتصال.</p></article>
+<article class="portal-card"><span class="portal-index">03</span><h3>نقل البيانات محليًا</h3><p>بعد تكوين اتصال Wi-Fi Direct، يستخدم المشروع TCP Socket محليًا لتبادل أوامر الاتصال والرسائل والبيانات بين الأجهزة. يوجد منفذ TCP محدد داخل التطبيق لهذا المسار.</p></article>
+<article class="portal-card"><span class="portal-index">04</span><h3>المكالمات والألعاب</h3><p>تستخدم خدمة الاتصال ومكونات الصوت/الفيديو مسار الاتصال المحلي بين الهاتفين. ويستخدم ربط الألعاب الجماعية اتصالات Socket محلية. نجاح هذه الوظائف يعتمد على توافق الجهازين واكتمال إنشاء اتصال Wi-Fi Direct.</p></article>
+</div></section>
+
+<section class="portal-grid-section"><div class="section-heading"><span class="kicker">OFFLINE CONDITIONS</span><h2>ماذا يعني «بدون إنترنت» هنا؟</h2></div>
+<div class="portal-card">
+<ul>
+<li><strong>المكالمات والمحادثات المباشرة:</strong> تصميم المشروع يعتمد على اتصال Wi-Fi Direct المحلي بين الهاتفين، وليس على خادم مكالمات سحابي في مسار TCP الظاهر بالكود.</li>
+<li><strong>Bluetooth:</strong> يستخدم في مرحلة التعارف/إضافة الصديق، وليس كمسار نقل الصوت الحالي وفق توثيق المشروع.</li>
+<li><strong>الألعاب الجماعية:</strong> يوجد مسار Socket محلي للاتصال بالألعاب؛ يجب أن يكون اتصال الجهازين قائمًا.</li>
+<li><strong>الموقع والتنزيل والتحديثات:</strong> تحتاج إلى الإنترنت لفتح الموقع وتنزيل APK وقراءة بيانات الإصدارات والأخبار وإرسال نماذج التواصل.</li>
+<li><strong>القيود:</strong> قد تختلف إمكانية Wi-Fi Direct واكتشاف الأجهزة والأداء حسب الشركة المصنّعة وإصدار Android وإعدادات Wi-Fi وBluetooth. لا يوجد مدى اتصال ثابت مضمون في الكود.</li>
+</ul></div></section>
+
+<section class="portal-grid-section"><div class="section-heading"><span class="kicker">SECURITY STATUS</span><h2>ما الذي تم التحقق منه وما الذي لم يتم؟</h2></div>
+<div class="portal-grid">
+<article class="portal-card"><h3>موجود في ملفات المشروع</h3><p>أذونات Bluetooth وWi-Fi Direct، خدمة اتصال في الخلفية، TCP sockets محلية، تخزين محلي للمحادثات والإعدادات والمرفقات، ومكونات مكالمات صوت/فيديو.</p></article>
+<article class="portal-card"><h3>غير مثبت حتى الآن</h3><p>لا يوجد في الملفات المرفقة تقرير اختبار ميداني حديث على هاتفين يؤكد كل السيناريوهات، ولا تدقيق أمني مستقل، ولا إثبات موثق لتشفير طرف إلى طرف للصوت أو الفيديو أو الرسائل.</p></article>
+<article class="portal-card"><h3>ما يجب اختباره قبل الإطلاق</h3><p>اختبار جهازين فعليين مع تعطيل بيانات الهاتف والإنترنت، اختبار رفض الأذونات، اختبار Android بإصدارات مختلفة، مراجعة مصادقة الطرف المقابل، وفحص التشفير وسلامة البيانات.</p></article>
+</div></section>
+<section class="portal-grid-section"><div class="important"><strong>تنبيه:</strong> وصف الاتصال بأنه مباشر أو محلي لا يعني تلقائيًا أنه مشفر أو آمن ضد التنصت. لا تشارك معلومات حساسة عبر التطبيق قبل اكتمال مراجعة التشفير واختبارات الأمان.</div></section>
+</main>
+<footer class="site-footer"><div class="footer-main"><div class="footer-links"><h3>روابط</h3><a href="download.html">تحميل التطبيق</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل</a></div><div class="footer-explore"><h3>المعلومات</h3><a href="technical.html">كيف يعمل</a><a href="features.html">المميزات</a><a href="faq.html">الأسئلة الشائعة</a></div><div class="footer-company"><a class="brand footer-brand" href="index.html"><img src="assets/freeway-logo.webp" alt=""><span>FREEWAY<small>CONNECT • PLAY • TOGETHER</small></span></a><p>التوثيق التقني مبني على ملفات المشروع الحالية وقد يتغير مع الإصدارات.</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> FREEWAY. جميع الحقوق محفوظة.</span><a href="privacy.html">الخصوصية</a><a href="#top">العودة للأعلى ↑</a></div></footer>
+<script src="script.js"></script></body></html>
